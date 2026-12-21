@@ -1,0 +1,6 @@
+{
+  "name": "Festus & Vicky — A Private Radio Letter",
+  "description": "An intimate voice-note radio broadcast, story journey, memory slideshow, and respectful proposal letter from Festus to Vicky.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

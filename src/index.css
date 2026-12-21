@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --pink: #ff7db4;
+  --gold: #ffe5ad;
+  --ink: #100b1e;
+  --card: #241831;
+  --muted: #dbc5d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  color: #fff2f7;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: radial-gradient(ellipse at 50% 0%, #713455 0%, #29142f 45%, #0c0b1a 100%);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.love-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+}
+
+.love-overline {
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.love-btn {
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 18px;
+  min-height: 44px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(110deg, #f95292, #c83479);
+  box-shadow: 0 8px 25px #f952923b;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.love-btn:hover:not(:disabled) {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.love-btn.secondary {
+  border: 1px solid #ffd1e080;
+  background: #ffffff12;
+  box-shadow: none;
+}
+
+.love-btn.secondary:hover:not(:disabled) {
+  background: #ffffff22;
+}
+
+.love-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@keyframes love-pulse-rec {
+  from {
+    box-shadow: 0 0 8px #f43f5e66;
+  }
+  to {
+    box-shadow: 0 0 22px #f43f5ecc;
+  }
+}
+
+.love-btn.recording {
+  background: linear-gradient(110deg, #e11d48, #9f1239);
+  animation: love-pulse-rec 1.2s infinite alternate;
+}
+
+.love-card {
+  background: #241831df;
+  border: 1px solid #ffbada50;
+  border-radius: 23px;
+  padding: 22px;
+  box-shadow: 0 20px 50px #0004;
+}
+
+.love-radio {
+  border-radius: 19px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #e9a9ce67;
+  background: linear-gradient(140deg, #3d1f45, #151120);
+}
+
+/* Custom pink/gold volume and seek sliders */
+input[type="range"].love-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].love-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 186, 209, 0.25);
+}
+
+input[type="range"].love-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd9a3, #f95292);
+  border: 2px solid #151120;
+}
+
+input[type="range"].love-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 186, 209, 0.25);
+}
+
+input[type="range"].love-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd9a3, #f95292);
+  border: 2px solid #151120;
+}
+
+/* Ambient pulse ONLY for cross-origin YouTube/TTS where Web Audio API cannot read amplitude */
+@keyframes love-signal {
+  from {
+    transform: scaleY(0.24);
+    opacity: 0.7;
+  }
+  to {
+    transform: scaleY(0.95);
+    opacity: 1;
+  }
+}
+
+.ambient-bar-active {
+  animation: love-signal 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes love-fall {
+  to {
+    transform: translate(var(--dx), 110vh) rotate(530deg);
+    opacity: 0;
+  }
+}
+
+.love-spark {
+  position: absolute;
+  top: -30px;
+  animation: love-fall linear forwards;
+}
+
+.love-bubble {
+  max-width: 89%;
+  padding: 10px 14px;
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+}
+
+.love-bubble.festus {
+  align-self: flex-start;
+  background: #432b53;
+  border-bottom-left-radius: 4px;
+}
+
+.love-bubble.vicky {
+  align-self: flex-end;
+  background: #87406b;
+  border-bottom-right-radius: 4px;
+}
+
+@media (max-width: 800px) {
+  .love-card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
